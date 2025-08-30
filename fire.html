@@ -1,0 +1,170 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Cutu</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Comic Sans MS', cursive;}
+    body,html{height:100%;width:100%;}
+
+    .page{display:none;height:100%;width:100%;justify-content:center;align-items:center;flex-direction:column;text-align:center;}
+
+    /* Page 1 */
+    #page1{
+      display:flex;
+      background:url('  https://static.vecteezy.com/system/resources/previews/023/175/077/original/honey-bunny-in-a-gift-box-cute-hare-in-the-vector.jpg') repeat;
+      background-size:200px;
+    }
+    #pressBtn{
+      padding:20px 40px;
+      font-size:50px;
+      background:lightyellow;
+      border:none;
+      border-radius:20px;
+      cursor:pointer;
+      box-shadow:0 0 15px rgba(0,0,0,0.2);
+    }
+
+    /* Page 2 */
+    #page2{
+      background:#f5a9bc;
+      flex-direction:column;
+      color:white;
+    }
+    h1{font-size:30px;margin:20px 0;}
+    .couples{font-size:40px;}
+    .cake{font-size:60px;margin:20px 0;}
+    select{padding:5px;margin:5px;font-size:16px;}
+
+    /* Page 3 (Fireworks) */
+    #page3{
+      background:black;
+      color:white;
+      overflow:hidden;
+      position:relative;
+    }
+    #message{
+      position:absolute;
+      top:40%;
+      width:100%;
+      text-align:center;
+      font-size:40px;
+      color:#fff;
+      text-shadow:0 0 10px #ff4081,0 0 20px #ff4081;
+      z-index:10;
+    }
+
+    /* Fireworks particles */
+    .particle{
+      position:absolute;
+      width:40px;
+      height:40px;
+      border-radius:100%;
+      background:rgb(255, 0, 119);
+      animation: explode 2.5s ease-out forwards;
+    }
+    @keyframes explode{
+      0%{transform:translate(0,0);opacity:1;}
+      100%{transform:translate(var(--x),var(--y));opacity:0;}
+    }
+
+    /* Rocket trail */
+    .rocket{
+      position:absolute;
+      width: 10px;
+      height:20px;
+      background:white;
+      animation: rise 4s ease-out forwards;
+    }
+    @keyframes rise{
+      0%{transform:translateY(100vh);}
+      100%{transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgm" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <!-- Page 1 -->
+  <div id="page1" class="page" style="display:flex;">
+    <button id="pressBtn">Press</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="page2" class="page">
+    <h1>Happy Birthday cutu 🎉❤️</h1>
+    <div class="couples">👩‍❤️‍👨 💑 👩‍❤️‍👩 👨‍❤️‍👨 💕 💞</div>
+    <div class="cake">🎂</div>
+    <div>
+      <label>Select Date:</label>
+      <select id="day"></select>
+      <select id="month"></select>
+      <select id="year"></select>
+      <br><br>
+      <button id="goBtn">Go 🎇</button>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div id="page3" class="page">
+    <div id="message">Happy Bday Cutu 🎆💖</div>
+  </div>
+
+  <script>
+    const page1=document.getElementById('page1');
+    const page2=document.getElementById('page2');
+    const page3=document.getElementById('page3');
+    const bgm=document.getElementById('bgm');
+
+    document.getElementById('pressBtn').onclick=()=>{
+      page1.style.display="none";page2.style.display="flex";
+    };
+
+    // Fill dropdowns
+    let day=document.getElementById("day");
+    for(let i=1;i<=31;i++){day.innerHTML+=`<option>${i}</option>`;}
+    let month=document.getElementById("month");
+    for(let i=1;i<=12;i++){month.innerHTML+=`<option>${i}</option>`;}
+    let year=document.getElementById("year");
+    for(let i=1990;i<=2035;i++){year.innerHTML+=`<option>${i}</option>`;}
+
+    document.getElementById('goBtn').onclick=()=>{
+      page2.style.display="none";page3.style.display="flex";
+      bgm.play();
+      setInterval(launchRocket,1000); // automatic fireworks
+    };
+
+    // Launch rocket + explode
+    function launchRocket(){
+      let rocket=document.createElement("div");
+      rocket.className="rocket";
+      rocket.style.left=Math.random()*100+"%";
+      page3.appendChild(rocket);
+
+      setTimeout(()=>{
+        explode(rocket.offsetLeft,window.innerHeight/2);
+        rocket.remove();
+      },1000);
+    }
+
+    // Explode into particles
+    function explode(x,y){
+      for(let i=0;i<30;i++){
+        let p=document.createElement("div");
+        p.className="particle";
+        p.style.left=x+"px";
+        p.style.top=y+"px";
+        let angle=Math.random()*2*Math.PI;
+        let radius=100+Math.random()*50;
+        p.style.setProperty("--x",Math.cos(angle)*radius+"px");
+        p.style.setProperty("--y",Math.sin(angle)*radius+"px");
+        p.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        page3.appendChild(p);
+        setTimeout(()=>p.remove(),1500);
+      }
+    }
+  </script>
+</body>
+</html>
